@@ -1,0 +1,709 @@
+{
+  "status": "PASS",
+  "python": "3.12.2",
+  "platform": "macOS-26.7.4-arm64-arm-64bit",
+  "checks": {
+    "three_independent_services_and_owned_broker": true,
+    "consumer_commit_before_ack_interruption_and_actual_redelivery": true,
+    "real_duplicate_conflict_invalid_and_schema_version_quarantine": true,
+    "actual_insufficient_inventory_outcome_and_projection": true,
+    "actual_broker_outage_pending_outbox_and_persistent_store_recovery": true,
+    "three_service_restart_persistence_and_idempotency": true
+  },
+  "runtime_kind": "native NATS and three independent HTTP service processes",
+  "broker_provenance": {
+    "status": "PASS",
+    "version": "2.15.3",
+    "source_commit": "2a9066eb57ff4aa50d8e6a979bdfbd6a8b9db251",
+    "source_tree": "8284e5b53cafdfa0a1c1f135bbc80ce780939555",
+    "toolchain_version": "go1.27.5",
+    "crypto_override": "v0.59.0",
+    "platform": "darwin-arm64",
+    "commands": [
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "version"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.026213750010356307,
+        "stdout": "go version go1.27.5 darwin/arm64\n"
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "mod",
+          "download"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.02812187501695007,
+        "stdout": ""
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "mod",
+          "download",
+          "golang.org/x/crypto"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.01859966607298702,
+        "stdout": ""
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "mod",
+          "verify"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.48396920796949416,
+        "stdout": "all modules verified\n"
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "build",
+          "-p=1",
+          "-trimpath",
+          "-mod=readonly",
+          "-buildvcs=false",
+          "-ldflags",
+          "-w -X github.com/nats-io/nats-server/v2/server.gitCommit=2a9066e -X github.com/nats-io/nats-server/v2/server.serverVersion=v2.15.3",
+          "-o",
+          "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server",
+          "."
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 34.289672625018284,
+        "stdout": ""
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "version",
+          "-m",
+          "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.023567624972201884,
+        "stdout": "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server: go1.27.5\n\tpath\tgithub.com/nats-io/nats-server/v2\n\tmod\tgithub.com/nats-io/nats-server/v2\t(devel)\t\n\tdep\tgithub.com/antithesishq/antithesis-sdk-go\tv0.9.0-default-no-op\th1:TfLnk/It42eZEgaWL/e+xBKBAhX9ru4mRn2+0Xeukmc=\n\tdep\tgithub.com/klauspost/compress\tv1.20.4\th1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=\n\tdep\tgithub.com/minio/highwayhash\tv1.0.4\th1:asJizugGgchQod2ja9NJlGOWq4s7KsAWr5XUc9Clgl4=\n\tdep\tgithub.com/nats-io/jwt/v2\tv2.8.3\th1:pqImTmlqH2zPHKNdRXO0YRyWif2diGRlrtLFJ2RxM2I=\n\tdep\tgithub.com/nats-io/nkeys\tv0.4.17\th1:JAJrlDhOyQqOt0a1eg4cbIZ1Kc7+vmkCigAltpwQpVA=\n\tdep\tgithub.com/nats-io/nuid\tv1.0.1\th1:5iA8DT8V7q8WK2EScv2padNa/rTESc1KdnPw4TC2paw=\n\tdep\tgolang.org/x/crypto\tv0.59.0\th1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=\n\tdep\tgolang.org/x/sys\tv0.50.0\th1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=\n\tdep\tgolang.org/x/time\tv0.16.0\th1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tDefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=arm64\n\tbuild\tGOOS=darwin\n\tbuild\tGOARM64=v8.0\n"
+      },
+      {
+        "arguments": [
+          "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server",
+          "--version"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.4844502500491217,
+        "stdout": "nats-server: v2.15.3\n"
+      }
+    ],
+    "source_tag": "v2.15.3",
+    "source_tag_object": "6a8f5dcdd7af46123e5974c5da8cadf21083e646",
+    "source_tag_proof_url": "https://api.github.com/repos/nats-io/nats-server/git/tags/6a8f5dcdd7af46123e5974c5da8cadf21083e646",
+    "qualification": "Project-owned patched build, not the upstream release binary",
+    "source_files_verified": 598,
+    "binary": "$PROJECT/.cache/broker-build/darwin-arm64/nats-server",
+    "binary_sha256": "55b0d1fe019560e3e319062dc28565962309e11ab048a16f4f3379aa25a9cf7b",
+    "inventory_path": "$PROJECT/.cache/broker-build/darwin-arm64/inventory.json",
+    "provenance_path": "$PROJECT/.cache/broker-build/darwin-arm64/provenance.json",
+    "dependency_diffs": {
+      "go.mod": "--- go.mod.before\n+++ go.mod.after\n@@ -13,7 +13,7 @@\n \tgithub.com/nats-io/nats.go v1.55.0\n \tgithub.com/nats-io/nkeys v0.4.17\n \tgithub.com/nats-io/nuid v1.0.1\n-\tgolang.org/x/crypto v0.58.0\n+\tgolang.org/x/crypto v0.59.0\n \tgolang.org/x/sys v0.50.0\n \tgolang.org/x/time v0.16.0\n )\n",
+      "go.sum": "--- go.sum.before\n+++ go.sum.after\n@@ -16,6 +16,8 @@\n github.com/nats-io/nuid v1.0.1/go.mod h1:19wcPz3Ph3q0Jbyiqsd0kePYG7A95tJPxeL+1OSON2c=\n golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=\n golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=\n+golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=\n+golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=\n golang.org/x/sys v0.21.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=\n golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=\n golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=\n"
+    },
+    "binary_version_output": "nats-server: v2.15.3",
+    "environment": {
+      "GOENV": "off",
+      "GOAUTH": "off",
+      "GOTOOLCHAIN": "local",
+      "GOVCS": "off",
+      "GOPROXY": "https://proxy.golang.org",
+      "GOSUMDB": "sum.golang.org",
+      "CGO_ENABLED": "0",
+      "GOMAXPROCS": "2",
+      "GOCACHE": "$PROJECT/.cache/broker-build/go-cache",
+      "GOMODCACHE": "$PROJECT/.cache/broker-build/go-modules",
+      "GOPATH": "$PROJECT/.cache/broker-build/go-path",
+      "TMPDIR": "$PROJECT/.scratch/broker-build-umgv_bbd/tmp",
+      "TEST_TELEMETRY_DIR": "$PROJECT/.cache/broker-build/telemetry"
+    },
+    "temporary_build_state_removed": true,
+    "bound_files": [
+      {
+        "relative_path": "darwin-arm64/dependency-diffs.json",
+        "bytes": 1038,
+        "sha256": "b5912150d67483dfde1e1aa5836a8cd1a1a74a5eb73a8f05317937922303ab3e"
+      },
+      {
+        "relative_path": "darwin-arm64/go.mod.after",
+        "bytes": 477,
+        "sha256": "4763229afe0a315aa16942bc71513da7455249c04ea5d00cae918a60d76d62ff"
+      },
+      {
+        "relative_path": "darwin-arm64/go.mod.before",
+        "bytes": 477,
+        "sha256": "e7b5103d3c3af7e5071a021107258043c15a050bcfae11bb4c907df72b2cbfd5"
+      },
+      {
+        "relative_path": "darwin-arm64/go.sum.after",
+        "bytes": 2132,
+        "sha256": "389ab7034301e564d07ebca0db182b557e16ed29fd104d31a0baee549d92d548"
+      },
+      {
+        "relative_path": "darwin-arm64/go.sum.before",
+        "bytes": 1973,
+        "sha256": "9f7b9d3c3279723d5d20610d17f1800dbb3c0fb68a664ec1cac9dd15129bfc95"
+      },
+      {
+        "relative_path": "darwin-arm64/inventory.json",
+        "bytes": 3549,
+        "sha256": "9b0d5ab7c59d6606aecb3c90ac5022507245220b39332e9fbca8076d777b0712"
+      },
+      {
+        "relative_path": "darwin-arm64/nats-server",
+        "bytes": 17927778,
+        "sha256": "55b0d1fe019560e3e319062dc28565962309e11ab048a16f4f3379aa25a9cf7b"
+      }
+    ],
+    "elapsed_seconds": 45.891726208035834,
+    "cache_revalidated": true,
+    "validation_scope": "Byte-bound trusted local build receipt; not an adversarial OS-owner attestation"
+  },
+  "broker_version_output": "nats-server: v2.15.3",
+  "provision": {
+    "status": "PASS",
+    "broker": {
+      "version": "2.15.3",
+      "server_name": "p100082-1e423b478e99",
+      "server_id": "NDOOLXGYBRW33DRP5HFXCGIEHSGFFSSSWPVOSAWAAB6KQHFFTJYLCKGZ",
+      "jetstream": true
+    },
+    "stream": {
+      "name": "P100082_EVENTS",
+      "subjects": [
+        "p100082.order.created",
+        "p100082.inventory.reservation_decided"
+      ],
+      "retention": "limits",
+      "max_consumers": 4,
+      "max_msgs": 1000,
+      "max_bytes": 8388608,
+      "discard": "new",
+      "discard_new_per_subject": false,
+      "max_age": 0,
+      "max_msgs_per_subject": -1,
+      "max_msg_size": 8192,
+      "storage": "file",
+      "num_replicas": 1,
+      "no_ack": false,
+      "duplicate_window": 120000000000,
+      "sealed": false,
+      "deny_delete": false,
+      "deny_purge": false,
+      "allow_rollup_hdrs": false,
+      "allow_direct": false,
+      "mirror_direct": false,
+      "compression": "none",
+      "allow_msg_ttl": false,
+      "metadata": {
+        "_nats.level": "5",
+        "_nats.req.level": "0",
+        "_nats.ver": "2.15.3"
+      },
+      "consumer_limits": {}
+    },
+    "consumers": {
+      "inventory": {
+        "name": "inventory-v1",
+        "durable_name": "inventory-v1",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 5000000000,
+        "max_deliver": 5,
+        "filter_subject": "p100082.order.created",
+        "replay_policy": "instant",
+        "max_waiting": 4,
+        "max_ack_pending": 1,
+        "num_replicas": 1,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.3"
+        },
+        "idle_heartbeat": 0,
+        "inactive_threshold": 0
+      },
+      "projection": {
+        "name": "projection-v1",
+        "durable_name": "projection-v1",
+        "deliver_policy": "all",
+        "ack_policy": "explicit",
+        "ack_wait": 5000000000,
+        "max_deliver": 5,
+        "filter_subject": "p100082.>",
+        "replay_policy": "instant",
+        "max_waiting": 4,
+        "max_ack_pending": 1,
+        "num_replicas": 1,
+        "metadata": {
+          "_nats.level": "5",
+          "_nats.req.level": "0",
+          "_nats.ver": "2.15.3"
+        },
+        "idle_heartbeat": 0,
+        "inactive_threshold": 0
+      }
+    }
+  },
+  "initial_broker_info": {
+    "server_id": "NDOOLXGYBRW33DRP5HFXCGIEHSGFFSSSWPVOSAWAAB6KQHFFTJYLCKGZ",
+    "server_name": "p100082-1e423b478e99",
+    "version": "2.15.3",
+    "proto": 1,
+    "git_commit": "2a9066e",
+    "go": "go1.27.5",
+    "host": "127.0.0.1",
+    "port": 53795,
+    "headers": true,
+    "max_payload": 16384,
+    "jetstream": true,
+    "client_id": 5,
+    "client_ip": "127.0.0.1",
+    "api_lvl": 5,
+    "xkey": "XB6TYGTD7ROV2V7ESKOGNDPWHKG7SGQZIGHFCY4TSBGVPT56WYBGOBJ4"
+  },
+  "real_redelivery": {
+    "event_id": "evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f",
+    "payload_sha256": "0de960e1d6643e01da00f3411903fdbf5f554a2912377ef6462b697e6d5d1ea3",
+    "first_stream_sequence": 1,
+    "last_stream_sequence": 1,
+    "delivery_count": 2,
+    "last_num_delivered": 2
+  },
+  "injected_publications": [
+    {
+      "stream": "P100082_EVENTS",
+      "sequence": 3
+    },
+    {
+      "stream": "P100082_EVENTS",
+      "sequence": 4
+    },
+    {
+      "stream": "P100082_EVENTS",
+      "sequence": 5
+    },
+    {
+      "stream": "P100082_EVENTS",
+      "sequence": 6
+    }
+  ],
+  "quarantine": {
+    "inventory": {
+      "entries": [
+        {
+          "reason": "conflicting_duplicate",
+          "event_id": "evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f",
+          "payload_sha256": "db333f21c816b1a24f7103e74fa2b654a899ce9b350b07504f19cf22bdf51a81",
+          "stream_sequence": 4,
+          "preview": "{\"causation_id\":null,\"correlation_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"data\":{\"quantity\":1,\"sku\":\"widget-blue\"},\"event_id\":\"evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f\",\"event_type\":\"order.created\",\"order_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"schema_version\":1}",
+          "truncated": 0
+        },
+        {
+          "reason": "invalid_event",
+          "event_id": null,
+          "payload_sha256": "35711d2f2f1012416ec1e815c7d3a88bf3ca15cd96837599292438b5acd5ce0f",
+          "stream_sequence": 5,
+          "preview": "{\"causation_id\":null,\"correlation_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"data\":{\"quantity\":2,\"sku\":\"widget-blue\"},\"event_id\":\"evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f\",\"event_type\":\"order.created\",\"order_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"schema_version\":2}",
+          "truncated": 0
+        },
+        {
+          "reason": "invalid_json",
+          "event_id": null,
+          "payload_sha256": "cbdf3b1f91ae32fe1ea292ac6cccf19222f97929f531523f0d15d885052c00c4",
+          "stream_sequence": 6,
+          "preview": "{\"broken\":",
+          "truncated": 0
+        }
+      ]
+    },
+    "projection": {
+      "entries": [
+        {
+          "reason": "conflicting_duplicate",
+          "event_id": "evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f",
+          "payload_sha256": "db333f21c816b1a24f7103e74fa2b654a899ce9b350b07504f19cf22bdf51a81",
+          "stream_sequence": 4,
+          "preview": "{\"causation_id\":null,\"correlation_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"data\":{\"quantity\":1,\"sku\":\"widget-blue\"},\"event_id\":\"evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f\",\"event_type\":\"order.created\",\"order_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"schema_version\":1}",
+          "truncated": 0
+        },
+        {
+          "reason": "invalid_event",
+          "event_id": null,
+          "payload_sha256": "35711d2f2f1012416ec1e815c7d3a88bf3ca15cd96837599292438b5acd5ce0f",
+          "stream_sequence": 5,
+          "preview": "{\"causation_id\":null,\"correlation_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"data\":{\"quantity\":2,\"sku\":\"widget-blue\"},\"event_id\":\"evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f\",\"event_type\":\"order.created\",\"order_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"schema_version\":2}",
+          "truncated": 0
+        },
+        {
+          "reason": "invalid_json",
+          "event_id": null,
+          "payload_sha256": "cbdf3b1f91ae32fe1ea292ac6cccf19222f97929f531523f0d15d885052c00c4",
+          "stream_sequence": 6,
+          "preview": "{\"broken\":",
+          "truncated": 0
+        }
+      ]
+    }
+  },
+  "broker_outage": {
+    "before": {
+      "messages": 8,
+      "last_sequence": 8,
+      "file_storage": true,
+      "replicas": 1,
+      "discard_new": true,
+      "consumers": {
+        "inventory-v1": {
+          "pending": 0,
+          "ack_pending": 0,
+          "delivered_stream_sequence": 7
+        },
+        "projection-v1": {
+          "pending": 0,
+          "ack_pending": 0,
+          "delivered_stream_sequence": 8
+        }
+      }
+    },
+    "after": {
+      "messages": 10,
+      "last_sequence": 10,
+      "file_storage": true,
+      "replicas": 1,
+      "discard_new": true,
+      "consumers": {
+        "inventory-v1": {
+          "pending": 0,
+          "ack_pending": 0,
+          "delivered_stream_sequence": 9
+        },
+        "projection-v1": {
+          "pending": 0,
+          "ack_pending": 0,
+          "delivered_stream_sequence": 10
+        }
+      }
+    },
+    "recovered_info": {
+      "server_id": "NANCOKZ4VIH673RMY4HHHTNAHHUUIWCHTEVJO7XJ3T5OGPVJPNNZPWZI",
+      "server_name": "p100082-1e423b478e99",
+      "version": "2.15.3",
+      "proto": 1,
+      "git_commit": "2a9066e",
+      "go": "go1.27.5",
+      "host": "127.0.0.1",
+      "port": 53795,
+      "headers": true,
+      "max_payload": 16384,
+      "jetstream": true,
+      "client_id": 12,
+      "client_ip": "127.0.0.1",
+      "api_lvl": 5,
+      "xkey": "XACIUBWVMQ5WO23NZAAHNUQVJZUFLMYBFMZWLGFNN4JUGDWTVFUGFCV2"
+    },
+    "offline_order_id": "ord-9a7396b32a406baca20dd38c87b8354660d82e8d4b25311681dd14e3a702ae7d",
+    "pending_outbox_observed": true
+  },
+  "consumer_restart_snapshot": {
+    "inventory": {
+      "quarantine": {
+        "entries": [
+          {
+            "reason": "conflicting_duplicate",
+            "event_id": "evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f",
+            "payload_sha256": "db333f21c816b1a24f7103e74fa2b654a899ce9b350b07504f19cf22bdf51a81",
+            "stream_sequence": 4,
+            "preview": "{\"causation_id\":null,\"correlation_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"data\":{\"quantity\":1,\"sku\":\"widget-blue\"},\"event_id\":\"evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f\",\"event_type\":\"order.created\",\"order_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"schema_version\":1}",
+            "truncated": 0
+          },
+          {
+            "reason": "invalid_event",
+            "event_id": null,
+            "payload_sha256": "35711d2f2f1012416ec1e815c7d3a88bf3ca15cd96837599292438b5acd5ce0f",
+            "stream_sequence": 5,
+            "preview": "{\"causation_id\":null,\"correlation_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"data\":{\"quantity\":2,\"sku\":\"widget-blue\"},\"event_id\":\"evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f\",\"event_type\":\"order.created\",\"order_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"schema_version\":2}",
+            "truncated": 0
+          },
+          {
+            "reason": "invalid_json",
+            "event_id": null,
+            "payload_sha256": "cbdf3b1f91ae32fe1ea292ac6cccf19222f97929f531523f0d15d885052c00c4",
+            "stream_sequence": 6,
+            "preview": "{\"broken\":",
+            "truncated": 0
+          }
+        ]
+      },
+      "inbox": {
+        "event_id": "evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f",
+        "payload_sha256": "0de960e1d6643e01da00f3411903fdbf5f554a2912377ef6462b697e6d5d1ea3",
+        "first_stream_sequence": 1,
+        "last_stream_sequence": 3,
+        "delivery_count": 3,
+        "last_num_delivered": 1
+      }
+    },
+    "projection": {
+      "quarantine": {
+        "entries": [
+          {
+            "reason": "conflicting_duplicate",
+            "event_id": "evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f",
+            "payload_sha256": "db333f21c816b1a24f7103e74fa2b654a899ce9b350b07504f19cf22bdf51a81",
+            "stream_sequence": 4,
+            "preview": "{\"causation_id\":null,\"correlation_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"data\":{\"quantity\":1,\"sku\":\"widget-blue\"},\"event_id\":\"evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f\",\"event_type\":\"order.created\",\"order_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"schema_version\":1}",
+            "truncated": 0
+          },
+          {
+            "reason": "invalid_event",
+            "event_id": null,
+            "payload_sha256": "35711d2f2f1012416ec1e815c7d3a88bf3ca15cd96837599292438b5acd5ce0f",
+            "stream_sequence": 5,
+            "preview": "{\"causation_id\":null,\"correlation_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"data\":{\"quantity\":2,\"sku\":\"widget-blue\"},\"event_id\":\"evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f\",\"event_type\":\"order.created\",\"order_id\":\"ord-89e5e87fdca82b97dd2a0b6e2f96ee75a496bba5ca983b70d3d064b9c46ffcd5\",\"schema_version\":2}",
+            "truncated": 0
+          },
+          {
+            "reason": "invalid_json",
+            "event_id": null,
+            "payload_sha256": "cbdf3b1f91ae32fe1ea292ac6cccf19222f97929f531523f0d15d885052c00c4",
+            "stream_sequence": 6,
+            "preview": "{\"broken\":",
+            "truncated": 0
+          }
+        ]
+      },
+      "inbox": {
+        "event_id": "evt-1fd90a7626600f73228979b1dbe2c39c9f476b3a419884edf6747d4be34f393f",
+        "payload_sha256": "0de960e1d6643e01da00f3411903fdbf5f554a2912377ef6462b697e6d5d1ea3",
+        "first_stream_sequence": 1,
+        "last_stream_sequence": 3,
+        "delivery_count": 2,
+        "last_num_delivered": 1
+      }
+    }
+  },
+  "final_stats": {
+    "order": {
+      "service": "order",
+      "outbox_pending": 0,
+      "outbox_published": 3,
+      "order_count": 3,
+      "broker_connected": true
+    },
+    "inventory": {
+      "service": "inventory",
+      "outbox_pending": 0,
+      "outbox_published": 3,
+      "inbox_count": 3,
+      "duplicate_deliveries": 2,
+      "quarantine_count": 3,
+      "conflict_count": 1,
+      "reservation_count": 3,
+      "stock": {
+        "widget-blue": 2,
+        "widget-green": 3
+      },
+      "broker_connected": true
+    },
+    "projection": {
+      "service": "projection",
+      "inbox_count": 6,
+      "duplicate_deliveries": 1,
+      "quarantine_count": 3,
+      "conflict_count": 1,
+      "projection_count": 3,
+      "broker_connected": true
+    }
+  },
+  "final_broker": {
+    "messages": 10,
+    "last_sequence": 10,
+    "file_storage": true,
+    "replicas": 1,
+    "discard_new": true,
+    "consumers": {
+      "inventory-v1": {
+        "pending": 0,
+        "ack_pending": 0,
+        "delivered_stream_sequence": 9
+      },
+      "projection-v1": {
+        "pending": 0,
+        "ack_pending": 0,
+        "delivered_stream_sequence": 10
+      }
+    }
+  },
+  "database_files": {
+    "order": {
+      "bytes": 69632,
+      "sha256": "ba7b69b9455eda8eb4b6b114a4574e33bd4767ddf2dc73ab311c4011d60d467e"
+    },
+    "inventory": {
+      "bytes": 69632,
+      "sha256": "b4ec22fb1db5e46a8215b6ffc1f18b1635e26250f9affe0329fd6839a38701e7"
+    },
+    "projection": {
+      "bytes": 69632,
+      "sha256": "b76a7b0bd5bcaa77fc1b5fc62969e97d1646c9cd992997c7a33381fcdeb04c4c"
+    }
+  },
+  "cleanup": {
+    "owned_processes_exited": true,
+    "owned_listeners_closed": true,
+    "owned_gate_descriptors_closed": true,
+    "all_cleanup_attempts_succeeded": true,
+    "owned_temporary_state_removed": true
+  },
+  "processes": [
+    {
+      "role": "verify-broker-artifact",
+      "pid": 32646
+    },
+    {
+      "role": "broker-version",
+      "pid": 32647
+    },
+    {
+      "role": "broker-1",
+      "pid": 32648
+    },
+    {
+      "role": "provision",
+      "pid": 32649
+    },
+    {
+      "role": "order-1",
+      "pid": 32653
+    },
+    {
+      "role": "projection-1",
+      "pid": 32655
+    },
+    {
+      "role": "inventory-1",
+      "pid": 32658
+    },
+    {
+      "role": "inventory-2",
+      "pid": 32660
+    },
+    {
+      "role": "broker-2",
+      "pid": 32674
+    },
+    {
+      "role": "order-2",
+      "pid": 32675
+    },
+    {
+      "role": "inventory-3",
+      "pid": 32681
+    },
+    {
+      "role": "projection-2",
+      "pid": 32682
+    }
+  ],
+  "retained_child_logs": {
+    "inventory-2.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "observed_bytes": 0,
+      "truncated": false
+    },
+    "provision.jsonl": {
+      "sha256": "c9e51b539eb407c569122d70049861943e7f6236938931df7a48411978997637",
+      "retained_bytes": 2155,
+      "observed_bytes": 2155,
+      "truncated": false
+    },
+    "order-1.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "observed_bytes": 0,
+      "truncated": false
+    },
+    "inventory-1.jsonl": {
+      "sha256": "8a160664f57e02e9e845c65195ee9aad83bbd98e60c12834c9cfa082b604c865",
+      "retained_bytes": 207,
+      "observed_bytes": 207,
+      "truncated": false
+    },
+    "inventory-3.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "observed_bytes": 0,
+      "truncated": false
+    },
+    "order-2.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "observed_bytes": 0,
+      "truncated": false
+    },
+    "projection-2.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "observed_bytes": 0,
+      "truncated": false
+    },
+    "broker-1.jsonl": {
+      "sha256": "dad99a16dfc00438987daaf97767ab08c0b59353d46fbe3a62bb20b9ad5d5182",
+      "retained_bytes": 2426,
+      "observed_bytes": 2426,
+      "truncated": false
+    },
+    "broker-version.jsonl": {
+      "sha256": "cee39f0e0be97567763337e93548b80d37733152b9d8aab62528a9f64b52d3bc",
+      "retained_bytes": 21,
+      "observed_bytes": 21,
+      "truncated": false
+    },
+    "projection-1.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained_bytes": 0,
+      "observed_bytes": 0,
+      "truncated": false
+    },
+    "verify-broker-artifact.jsonl": {
+      "sha256": "8cd6f0f30df2a5dfc29b87425b3941e7cbe27a76e83bcfbd1f351e73162b8dc6",
+      "retained_bytes": 8955,
+      "observed_bytes": 8955,
+      "truncated": false
+    },
+    "broker-2.jsonl": {
+      "sha256": "f9e419a194b6d350a38e19ba3d3e090a3381b21e27b33bce57f30927a2e11a48",
+      "retained_bytes": 2722,
+      "observed_bytes": 2722,
+      "truncated": false
+    }
+  },
+  "elapsed_seconds": 10.69
+}

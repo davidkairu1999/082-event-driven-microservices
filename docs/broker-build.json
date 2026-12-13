@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "version": "2.15.3",
+  "source_commit": "2a9066eb57ff4aa50d8e6a979bdfbd6a8b9db251",
+  "source_tree": "8284e5b53cafdfa0a1c1f135bbc80ce780939555",
+  "toolchain_version": "go1.27.5",
+  "crypto_override": "v0.59.0",
+  "platform": "darwin-arm64",
+  "commands": [
+    {
+      "arguments": [
+        "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+        "version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "observed_seconds": 0.026213750010356307,
+      "stdout": "go version go1.27.5 darwin/arm64\n"
+    },
+    {
+      "arguments": [
+        "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+        "mod",
+        "download"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "observed_seconds": 0.02812187501695007,
+      "stdout": ""
+    },
+    {
+      "arguments": [
+        "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+        "mod",
+        "download",
+        "golang.org/x/crypto"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "observed_seconds": 0.01859966607298702,
+      "stdout": ""
+    },
+    {
+      "arguments": [
+        "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+        "mod",
+        "verify"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "observed_seconds": 0.48396920796949416,
+      "stdout": "all modules verified\n"
+    },
+    {
+      "arguments": [
+        "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+        "build",
+        "-p=1",
+        "-trimpath",
+        "-mod=readonly",
+        "-buildvcs=false",
+        "-ldflags",
+        "-w -X github.com/nats-io/nats-server/v2/server.gitCommit=2a9066e -X github.com/nats-io/nats-server/v2/server.serverVersion=v2.15.3",
+        "-o",
+        "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server",
+        "."
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "observed_seconds": 34.289672625018284,
+      "stdout": ""
+    },
+    {
+      "arguments": [
+        "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+        "version",
+        "-m",
+        "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "observed_seconds": 0.023567624972201884,
+      "stdout": "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server: go1.27.5\n\tpath\tgithub.com/nats-io/nats-server/v2\n\tmod\tgithub.com/nats-io/nats-server/v2\t(devel)\t\n\tdep\tgithub.com/antithesishq/antithesis-sdk-go\tv0.9.0-default-no-op\th1:TfLnk/It42eZEgaWL/e+xBKBAhX9ru4mRn2+0Xeukmc=\n\tdep\tgithub.com/klauspost/compress\tv1.20.4\th1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=\n\tdep\tgithub.com/minio/highwayhash\tv1.0.4\th1:asJizugGgchQod2ja9NJlGOWq4s7KsAWr5XUc9Clgl4=\n\tdep\tgithub.com/nats-io/jwt/v2\tv2.8.3\th1:pqImTmlqH2zPHKNdRXO0YRyWif2diGRlrtLFJ2RxM2I=\n\tdep\tgithub.com/nats-io/nkeys\tv0.4.17\th1:JAJrlDhOyQqOt0a1eg4cbIZ1Kc7+vmkCigAltpwQpVA=\n\tdep\tgithub.com/nats-io/nuid\tv1.0.1\th1:5iA8DT8V7q8WK2EScv2padNa/rTESc1KdnPw4TC2paw=\n\tdep\tgolang.org/x/crypto\tv0.59.0\th1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=\n\tdep\tgolang.org/x/sys\tv0.50.0\th1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=\n\tdep\tgolang.org/x/time\tv0.16.0\th1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tDefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=arm64\n\tbuild\tGOOS=darwin\n\tbuild\tGOARM64=v8.0\n"
+    },
+    {
+      "arguments": [
+        "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server",
+        "--version"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "observed_seconds": 0.4844502500491217,
+      "stdout": "nats-server: v2.15.3\n"
+    }
+  ],
+  "source_tag": "v2.15.3",
+  "source_tag_object": "6a8f5dcdd7af46123e5974c5da8cadf21083e646",
+  "source_tag_proof_url": "https://api.github.com/repos/nats-io/nats-server/git/tags/6a8f5dcdd7af46123e5974c5da8cadf21083e646",
+  "qualification": "Project-owned patched build, not the upstream release binary",
+  "source_files_verified": 598,
+  "binary": "$PROJECT/.cache/broker-build/darwin-arm64/nats-server",
+  "binary_sha256": "55b0d1fe019560e3e319062dc28565962309e11ab048a16f4f3379aa25a9cf7b",
+  "inventory_path": "$PROJECT/.cache/broker-build/darwin-arm64/inventory.json",
+  "provenance_path": "$PROJECT/.cache/broker-build/darwin-arm64/provenance.json",
+  "dependency_diffs": {
+    "go.mod": "--- go.mod.before\n+++ go.mod.after\n@@ -13,7 +13,7 @@\n \tgithub.com/nats-io/nats.go v1.55.0\n \tgithub.com/nats-io/nkeys v0.4.17\n \tgithub.com/nats-io/nuid v1.0.1\n-\tgolang.org/x/crypto v0.58.0\n+\tgolang.org/x/crypto v0.59.0\n \tgolang.org/x/sys v0.50.0\n \tgolang.org/x/time v0.16.0\n )\n",
+    "go.sum": "--- go.sum.before\n+++ go.sum.after\n@@ -16,6 +16,8 @@\n github.com/nats-io/nuid v1.0.1/go.mod h1:19wcPz3Ph3q0Jbyiqsd0kePYG7A95tJPxeL+1OSON2c=\n golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=\n golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=\n+golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=\n+golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=\n golang.org/x/sys v0.21.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=\n golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=\n golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=\n"
+  },
+  "binary_version_output": "nats-server: v2.15.3",
+  "environment": {
+    "GOENV": "off",
+    "GOAUTH": "off",
+    "GOTOOLCHAIN": "local",
+    "GOVCS": "off",
+    "GOPROXY": "https://proxy.golang.org",
+    "GOSUMDB": "sum.golang.org",
+    "CGO_ENABLED": "0",
+    "GOMAXPROCS": "2",
+    "GOCACHE": "$PROJECT/.cache/broker-build/go-cache",
+    "GOMODCACHE": "$PROJECT/.cache/broker-build/go-modules",
+    "GOPATH": "$PROJECT/.cache/broker-build/go-path",
+    "TMPDIR": "$PROJECT/.scratch/broker-build-umgv_bbd/tmp",
+    "TEST_TELEMETRY_DIR": "$PROJECT/.cache/broker-build/telemetry"
+  },
+  "temporary_build_state_removed": true,
+  "bound_files": [
+    {
+      "relative_path": "darwin-arm64/dependency-diffs.json",
+      "bytes": 1038,
+      "sha256": "b5912150d67483dfde1e1aa5836a8cd1a1a74a5eb73a8f05317937922303ab3e"
+    },
+    {
+      "relative_path": "darwin-arm64/go.mod.after",
+      "bytes": 477,
+      "sha256": "4763229afe0a315aa16942bc71513da7455249c04ea5d00cae918a60d76d62ff"
+    },
+    {
+      "relative_path": "darwin-arm64/go.mod.before",
+      "bytes": 477,
+      "sha256": "e7b5103d3c3af7e5071a021107258043c15a050bcfae11bb4c907df72b2cbfd5"
+    },
+    {
+      "relative_path": "darwin-arm64/go.sum.after",
+      "bytes": 2132,
+      "sha256": "389ab7034301e564d07ebca0db182b557e16ed29fd104d31a0baee549d92d548"
+    },
+    {
+      "relative_path": "darwin-arm64/go.sum.before",
+      "bytes": 1973,
+      "sha256": "9f7b9d3c3279723d5d20610d17f1800dbb3c0fb68a664ec1cac9dd15129bfc95"
+    },
+    {
+      "relative_path": "darwin-arm64/inventory.json",
+      "bytes": 3549,
+      "sha256": "9b0d5ab7c59d6606aecb3c90ac5022507245220b39332e9fbca8076d777b0712"
+    },
+    {
+      "relative_path": "darwin-arm64/nats-server",
+      "bytes": 17927778,
+      "sha256": "55b0d1fe019560e3e319062dc28565962309e11ab048a16f4f3379aa25a9cf7b"
+    }
+  ],
+  "elapsed_seconds": 45.891726208035834,
+  "cache_revalidated": true,
+  "validation_scope": "Byte-bound trusted local build receipt; not an adversarial OS-owner attestation"
+}

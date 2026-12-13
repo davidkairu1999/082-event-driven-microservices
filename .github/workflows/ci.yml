@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eventservices-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PIP_CACHE_DIR: ${{ github.workspace }}/.cache/pip
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare owned temporary directories
+        run: mkdir -p .scratch/build-temp evidence
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Install hash-locked tools
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes -r requirements-dev.txt
+          .venv/bin/python -m pip check
+      - name: Source quality and tests
+        run: |
+          .venv/bin/ruff check eventservices tests scripts
+          .venv/bin/ruff format --check eventservices tests scripts
+          .venv/bin/pytest --cov=eventservices --cov-branch --cov-report=term-missing --cov-report=json:evidence/coverage.json --junitxml=evidence/tests.xml
+      - name: Audit tool dependencies
+        run: .venv/bin/python -m pip_audit -r requirements-dev.txt --require-hashes --disable-pip --format json --output evidence/tooling-audit.json
+      - name: Build and audit pinned native broker
+        run: |
+          .venv/bin/python -I scripts/build_broker.py --cache "$GITHUB_WORKSPACE/.cache/broker-build" > evidence/native-build.json
+          .venv/bin/python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          build = json.loads(Path("evidence/native-build.json").read_text())
+          assert build["status"] == "PASS"
+          provenance = build["provenance_path"]
+          assert "\n" not in provenance and "\r" not in provenance
+          with open(os.environ["GITHUB_ENV"], "a") as stream:
+              stream.write("PROJECT100_BROKER_PROVENANCE=" + provenance + "\n")
+          PYTHON
+          .venv/bin/python - <<'PYTHON'
+          import json, subprocess, sys
+          from pathlib import Path
+          build = json.loads(Path("evidence/native-build.json").read_text())
+          subprocess.run([sys.executable, "-I", "scripts/audit_broker.py", "--provenance", build["provenance_path"]], check=True)
+          PYTHON
+      - name: Build distribution and verify installed wheel
+        env:
+          TMPDIR: ${{ github.workspace }}/.scratch/build-temp
+        run: |
+          .venv/bin/python -m build --no-isolation > evidence/build.log 2>&1
+          .venv/bin/python scripts/verify_wheel.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: project-082-verification
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            evidence/
+            dist/*.whl
+            dist/*.tar.gz

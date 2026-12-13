@@ -1,0 +1,906 @@
+{
+  "status": "PASS",
+  "project": "082-event-driven-microservices",
+  "checks": {
+    "lint": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 0.15880829200614244
+    },
+    "format": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 0.041000874945893884
+    },
+    "tests": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 4.592761375010014
+    },
+    "dependency-consistency": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 0.4541916670277715
+    },
+    "audit": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 3.8713735829805955
+    },
+    "native-build": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 0.5066330418922007
+    },
+    "native-audit": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 2.736843792023137
+    },
+    "build": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 1.2724753329530358
+    },
+    "installed-wheel": {
+      "started": true,
+      "timed_out": false,
+      "owned_process_group_stopped": true,
+      "exit_code": 0,
+      "process_exited": true,
+      "observed_seconds": 18.992254834040068
+    }
+  },
+  "source_sha256": {
+    ".github/workflows/ci.yml": "dd229c53e781761b8e69c6de096258d8509de2ac09ffef31085c681e3a473ba9",
+    ".gitignore": "4329b69f8476d0dbb7bd8f4b2b32d88d58018de65cfd634cbd9fb86da103657e",
+    "MANIFEST.in": "9e713234befe015a55f27539404b62083901d4c51d39a6cbd674c450ecb042f8",
+    "eventservices/__init__.py": "314405f2fbfbfa59c4d529ad0f9386adb1e439f88f585486148e0068badb6b76",
+    "eventservices/__main__.py": "338ad488165d370ca6bf79466356ad18c6f68419d1b8449e8b42827b789a69e8",
+    "eventservices/api.py": "a8341bfbb3674a3e9cff39adb15de6000dd86f7792bf93bae46f13fcd5f92eaf",
+    "eventservices/broker.py": "aec4a3439541cbccc19fe2293c41d1813d96004815f8aaae992db1be0c990274",
+    "eventservices/models.py": "ff76c5cba695b012182f53202fa2f19f20d131ae112c10cad94162566399788f",
+    "eventservices/store.py": "1fe353f9f12b1d9f5fc535ea355cf1854c3a560dc02064cb5a7dcdb2bcdef20b",
+    "pyproject.toml": "1d999a4e5f37229fd67cb98e0130810b99aba95e1a3617e2d07b9f2a0653e2a7",
+    "requirements-dev.in": "69581b0d75faedd22b43bbf3518803087814978d94e39649116da045e0135872",
+    "requirements-dev.txt": "ca8f5e7b800ff53d91ad0e37e9c23a03ad2808d87e0f62d0725312564a927893",
+    "requirements-runtime.in": "a38688547e8dd0652ceaefd132fefa063cc520ae961edf3277ac14a2a22810c8",
+    "requirements-runtime.txt": "bab738bae05a964ef7f39dd7f097a5a58797eb4412bfa28c59e9f745a8e09901",
+    "scripts/audit_broker.py": "1b50bf83f4c54b4b25d4a269c6fd789fb37473b725f0392840f01b305d1d3b03",
+    "scripts/build_broker.py": "4c00ae23d103537e1c0aba277fd23698c8226d9265e60c435626bfd2bbe920f5",
+    "scripts/demo.py": "9cd8ed23667dc7931d932e65862a9c109813e44a038df554c821b5b6cd884a8d",
+    "scripts/prepare_broker.py": "03a60e930f92afe4e8d194dea408307ef6072b3ced293d697e98dcbe40ff37c6",
+    "scripts/verify_wheel.py": "ef24610b812645c33a3089fec0e72cbeab8cc03169fe7a6cfbd785f44c20ad85",
+    "tests/test_api.py": "fda72e5663615285d98abd4ff067089f3fdbc4f308213c84800df4ae2ae0fe4f",
+    "tests/test_broker.py": "7ed4ba51b9e3bad96921cf543b98f11472d4ba369a8cc1f0591e3985ee8476c6",
+    "tests/test_broker_artifacts.py": "39ddac97a92c77390c549a4a1abbdf6710fbd394f2f3ff7e828baac96f3ee2ea",
+    "tests/test_cli.py": "2b0ab35150f15890513af4a091eeec9e16e61ed9b58aa6719fa71afce1cc508c",
+    "tests/test_models.py": "22c63f9f9e873d794c624ab6b7da048d4a44cd66f9e8c55082b8d93440bb7171",
+    "tests/test_store.py": "38bc943d6f43ded346d9193b36b4e788f540049625ca9b5876e2513046abf86c"
+  },
+  "runner_sha256": {
+    "quality.py": "7eb79830273b7c5d8a1d6955edf31016c67802aa7bed4b5c082ce8dc75ee8f60",
+    "verify_wheel.py": "ef24610b812645c33a3089fec0e72cbeab8cc03169fe7a6cfbd785f44c20ad85"
+  },
+  "direct_runtime_sha256": "8dc93ace67284900ab5d992fedb6663e11b1317258b4f1c98f42b00cb6527966",
+  "native_build": {
+    "status": "PASS",
+    "version": "2.15.3",
+    "source_commit": "2a9066eb57ff4aa50d8e6a979bdfbd6a8b9db251",
+    "source_tree": "8284e5b53cafdfa0a1c1f135bbc80ce780939555",
+    "toolchain_version": "go1.27.5",
+    "crypto_override": "v0.59.0",
+    "platform": "darwin-arm64",
+    "commands": [
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "version"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.026213750010356307,
+        "stdout": "go version go1.27.5 darwin/arm64\n"
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "mod",
+          "download"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.02812187501695007,
+        "stdout": ""
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "mod",
+          "download",
+          "golang.org/x/crypto"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.01859966607298702,
+        "stdout": ""
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "mod",
+          "verify"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.48396920796949416,
+        "stdout": "all modules verified\n"
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "build",
+          "-p=1",
+          "-trimpath",
+          "-mod=readonly",
+          "-buildvcs=false",
+          "-ldflags",
+          "-w -X github.com/nats-io/nats-server/v2/server.gitCommit=2a9066e -X github.com/nats-io/nats-server/v2/server.serverVersion=v2.15.3",
+          "-o",
+          "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server",
+          "."
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 34.289672625018284,
+        "stdout": ""
+      },
+      {
+        "arguments": [
+          "$PROJECT/.cache/broker-build/go1.27.5-darwin-arm64/bin/go",
+          "version",
+          "-m",
+          "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.023567624972201884,
+        "stdout": "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server: go1.27.5\n\tpath\tgithub.com/nats-io/nats-server/v2\n\tmod\tgithub.com/nats-io/nats-server/v2\t(devel)\t\n\tdep\tgithub.com/antithesishq/antithesis-sdk-go\tv0.9.0-default-no-op\th1:TfLnk/It42eZEgaWL/e+xBKBAhX9ru4mRn2+0Xeukmc=\n\tdep\tgithub.com/klauspost/compress\tv1.20.4\th1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=\n\tdep\tgithub.com/minio/highwayhash\tv1.0.4\th1:asJizugGgchQod2ja9NJlGOWq4s7KsAWr5XUc9Clgl4=\n\tdep\tgithub.com/nats-io/jwt/v2\tv2.8.3\th1:pqImTmlqH2zPHKNdRXO0YRyWif2diGRlrtLFJ2RxM2I=\n\tdep\tgithub.com/nats-io/nkeys\tv0.4.17\th1:JAJrlDhOyQqOt0a1eg4cbIZ1Kc7+vmkCigAltpwQpVA=\n\tdep\tgithub.com/nats-io/nuid\tv1.0.1\th1:5iA8DT8V7q8WK2EScv2padNa/rTESc1KdnPw4TC2paw=\n\tdep\tgolang.org/x/crypto\tv0.59.0\th1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=\n\tdep\tgolang.org/x/sys\tv0.50.0\th1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=\n\tdep\tgolang.org/x/time\tv0.16.0\th1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=\n\tbuild\t-buildmode=exe\n\tbuild\t-compiler=gc\n\tbuild\t-trimpath=true\n\tbuild\tDefaultGODEBUG=tracebacklabels=0,x509sslcertoverrideplatform=0\n\tbuild\tCGO_ENABLED=0\n\tbuild\tGOARCH=arm64\n\tbuild\tGOOS=darwin\n\tbuild\tGOARM64=v8.0\n"
+      },
+      {
+        "arguments": [
+          "$PROJECT/.scratch/broker-build-umgv_bbd/nats-server",
+          "--version"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "observed_seconds": 0.4844502500491217,
+        "stdout": "nats-server: v2.15.3\n"
+      }
+    ],
+    "source_tag": "v2.15.3",
+    "source_tag_object": "6a8f5dcdd7af46123e5974c5da8cadf21083e646",
+    "source_tag_proof_url": "https://api.github.com/repos/nats-io/nats-server/git/tags/6a8f5dcdd7af46123e5974c5da8cadf21083e646",
+    "qualification": "Project-owned patched build, not the upstream release binary",
+    "source_files_verified": 598,
+    "binary": "$PROJECT/.cache/broker-build/darwin-arm64/nats-server",
+    "binary_sha256": "55b0d1fe019560e3e319062dc28565962309e11ab048a16f4f3379aa25a9cf7b",
+    "inventory_path": "$PROJECT/.cache/broker-build/darwin-arm64/inventory.json",
+    "provenance_path": "$PROJECT/.cache/broker-build/darwin-arm64/provenance.json",
+    "dependency_diffs": {
+      "go.mod": "--- go.mod.before\n+++ go.mod.after\n@@ -13,7 +13,7 @@\n \tgithub.com/nats-io/nats.go v1.55.0\n \tgithub.com/nats-io/nkeys v0.4.17\n \tgithub.com/nats-io/nuid v1.0.1\n-\tgolang.org/x/crypto v0.58.0\n+\tgolang.org/x/crypto v0.59.0\n \tgolang.org/x/sys v0.50.0\n \tgolang.org/x/time v0.16.0\n )\n",
+      "go.sum": "--- go.sum.before\n+++ go.sum.after\n@@ -16,6 +16,8 @@\n github.com/nats-io/nuid v1.0.1/go.mod h1:19wcPz3Ph3q0Jbyiqsd0kePYG7A95tJPxeL+1OSON2c=\n golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=\n golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=\n+golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=\n+golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=\n golang.org/x/sys v0.21.0/go.mod h1:/VUhepiaJMQUp4+oa/7Zr1D23ma6VTLIYjOOTFZPUcA=\n golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=\n golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=\n"
+    },
+    "binary_version_output": "nats-server: v2.15.3",
+    "environment": {
+      "GOENV": "off",
+      "GOAUTH": "off",
+      "GOTOOLCHAIN": "local",
+      "GOVCS": "off",
+      "GOPROXY": "https://proxy.golang.org",
+      "GOSUMDB": "sum.golang.org",
+      "CGO_ENABLED": "0",
+      "GOMAXPROCS": "2",
+      "GOCACHE": "$PROJECT/.cache/broker-build/go-cache",
+      "GOMODCACHE": "$PROJECT/.cache/broker-build/go-modules",
+      "GOPATH": "$PROJECT/.cache/broker-build/go-path",
+      "TMPDIR": "$PROJECT/.scratch/broker-build-umgv_bbd/tmp",
+      "TEST_TELEMETRY_DIR": "$PROJECT/.cache/broker-build/telemetry"
+    },
+    "temporary_build_state_removed": true,
+    "bound_files": [
+      {
+        "relative_path": "darwin-arm64/dependency-diffs.json",
+        "bytes": 1038,
+        "sha256": "b5912150d67483dfde1e1aa5836a8cd1a1a74a5eb73a8f05317937922303ab3e"
+      },
+      {
+        "relative_path": "darwin-arm64/go.mod.after",
+        "bytes": 477,
+        "sha256": "4763229afe0a315aa16942bc71513da7455249c04ea5d00cae918a60d76d62ff"
+      },
+      {
+        "relative_path": "darwin-arm64/go.mod.before",
+        "bytes": 477,
+        "sha256": "e7b5103d3c3af7e5071a021107258043c15a050bcfae11bb4c907df72b2cbfd5"
+      },
+      {
+        "relative_path": "darwin-arm64/go.sum.after",
+        "bytes": 2132,
+        "sha256": "389ab7034301e564d07ebca0db182b557e16ed29fd104d31a0baee549d92d548"
+      },
+      {
+        "relative_path": "darwin-arm64/go.sum.before",
+        "bytes": 1973,
+        "sha256": "9f7b9d3c3279723d5d20610d17f1800dbb3c0fb68a664ec1cac9dd15129bfc95"
+      },
+      {
+        "relative_path": "darwin-arm64/inventory.json",
+        "bytes": 3549,
+        "sha256": "9b0d5ab7c59d6606aecb3c90ac5022507245220b39332e9fbca8076d777b0712"
+      },
+      {
+        "relative_path": "darwin-arm64/nats-server",
+        "bytes": 17927778,
+        "sha256": "55b0d1fe019560e3e319062dc28565962309e11ab048a16f4f3379aa25a9cf7b"
+      }
+    ],
+    "elapsed_seconds": 45.891726208035834,
+    "cache_revalidated": true,
+    "validation_scope": "Byte-bound trusted local build receipt; not an adversarial OS-owner attestation"
+  },
+  "native_audit": {
+    "schema_version": 1,
+    "status": "PASS",
+    "scan_complete": true,
+    "observed_at_utc": "2026-12-13T00:17:21.141978+00:00",
+    "scope": {
+      "method": "Byte-bound Go package/version inventory queried against OSV",
+      "included": [
+        "Go modules in the selected verified broker inventory",
+        "Go stdlib version"
+      ],
+      "not_covered": [
+        "Host/native operating-system packages and shared libraries",
+        "Broker or deployment configuration",
+        "Call-graph/symbol reachability and exploitability",
+        "Undeclared dependencies, unknown vulnerabilities and runtime behavior"
+      ],
+      "interpretation": "Zero returned advisories is not a blanket clean-binary claim."
+    },
+    "endpoint": "https://api.osv.dev/v1/query",
+    "api_documentation": "https://google.github.io/osv.dev/post-v1-query/",
+    "query_mode": "live_https",
+    "broker_variant": "owned_patched_build",
+    "results": [
+      {
+        "inventory_id": "go:github.com/nats-io/nats-server/v2",
+        "inventory_version": "v2.15.3",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "github.com/nats-io/nats-server/v2"
+          },
+          "version": "v2.15.3"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "github.com/nats-io/nats-server/v2"
+              },
+              "version": "v2.15.3"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.3656607089797035,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:github.com/antithesishq/antithesis-sdk-go",
+        "inventory_version": "v0.9.0-default-no-op",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "github.com/antithesishq/antithesis-sdk-go"
+          },
+          "version": "v0.9.0-default-no-op"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "github.com/antithesishq/antithesis-sdk-go"
+              },
+              "version": "v0.9.0-default-no-op"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.14953275001607835,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:github.com/klauspost/compress",
+        "inventory_version": "v1.20.4",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "github.com/klauspost/compress"
+          },
+          "version": "v1.20.4"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "github.com/klauspost/compress"
+              },
+              "version": "v1.20.4"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.15960858401376754,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:github.com/minio/highwayhash",
+        "inventory_version": "v1.0.4",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "github.com/minio/highwayhash"
+          },
+          "version": "v1.0.4"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "github.com/minio/highwayhash"
+              },
+              "version": "v1.0.4"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.3274151250952855,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:github.com/nats-io/jwt/v2",
+        "inventory_version": "v2.8.3",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "github.com/nats-io/jwt/v2"
+          },
+          "version": "v2.8.3"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "github.com/nats-io/jwt/v2"
+              },
+              "version": "v2.8.3"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.1521414170274511,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:github.com/nats-io/nkeys",
+        "inventory_version": "v0.4.17",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "github.com/nats-io/nkeys"
+          },
+          "version": "v0.4.17"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "github.com/nats-io/nkeys"
+              },
+              "version": "v0.4.17"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.1638006669236347,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:github.com/nats-io/nuid",
+        "inventory_version": "v1.0.1",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "github.com/nats-io/nuid"
+          },
+          "version": "v1.0.1"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "github.com/nats-io/nuid"
+              },
+              "version": "v1.0.1"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.20382037502713501,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:golang.org/x/crypto",
+        "inventory_version": "v0.59.0",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "golang.org/x/crypto"
+          },
+          "version": "v0.59.0"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "golang.org/x/crypto"
+              },
+              "version": "v0.59.0"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.1757025410188362,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:golang.org/x/sys",
+        "inventory_version": "v0.50.0",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "golang.org/x/sys"
+          },
+          "version": "v0.50.0"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "golang.org/x/sys"
+              },
+              "version": "v0.50.0"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.1847637080354616,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:golang.org/x/time",
+        "inventory_version": "v0.16.0",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "golang.org/x/time"
+          },
+          "version": "v0.16.0"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "golang.org/x/time"
+              },
+              "version": "v0.16.0"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.1553553749108687,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      },
+      {
+        "inventory_id": "go:stdlib",
+        "inventory_version": "1.27.5",
+        "query": {
+          "package": {
+            "ecosystem": "Go",
+            "name": "stdlib"
+          },
+          "version": "1.27.5"
+        },
+        "complete": true,
+        "pages": [
+          {
+            "request": {
+              "package": {
+                "ecosystem": "Go",
+                "name": "stdlib"
+              },
+              "version": "1.27.5"
+            },
+            "complete": true,
+            "request_started": true,
+            "http_status": 200,
+            "observed_seconds": 0.14733991597313434,
+            "response_bytes": 2,
+            "response_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "response_utf8": "{}"
+          }
+        ],
+        "advisories": []
+      }
+    ],
+    "actual_osv_queries": true,
+    "queries_completed": 11,
+    "finding_instances": 0,
+    "unique_advisory_ids": [],
+    "unique_aliases": [],
+    "unique_cve_ids": [],
+    "withdrawn_instances": 0,
+    "findings": [],
+    "provenance": {
+      "status": "PASS",
+      "version": "2.15.3",
+      "source_commit": "2a9066eb57ff4aa50d8e6a979bdfbd6a8b9db251",
+      "source_tree": "8284e5b53cafdfa0a1c1f135bbc80ce780939555",
+      "toolchain_version": "go1.27.5",
+      "crypto_override": "v0.59.0",
+      "platform": "darwin-arm64",
+      "source_tag": "v2.15.3",
+      "qualification": "Project-owned patched build, not the upstream release binary",
+      "source_files_verified": 598,
+      "binary_sha256": "55b0d1fe019560e3e319062dc28565962309e11ab048a16f4f3379aa25a9cf7b",
+      "temporary_build_state_removed": true
+    },
+    "inventory": {
+      "source_packages": 11,
+      "kind": "actual_linked_go_build_information",
+      "inventory_sha256": "9b0d5ab7c59d6606aecb3c90ac5022507245220b39332e9fbca8076d777b0712",
+      "main_module_qualification": "Owned build; source tree bound independently, dependency override declared",
+      "queries": [
+        {
+          "inventory_id": "go:github.com/nats-io/nats-server/v2",
+          "inventory_version": "v2.15.3",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "github.com/nats-io/nats-server/v2"
+            },
+            "version": "v2.15.3"
+          }
+        },
+        {
+          "inventory_id": "go:github.com/antithesishq/antithesis-sdk-go",
+          "inventory_version": "v0.9.0-default-no-op",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "github.com/antithesishq/antithesis-sdk-go"
+            },
+            "version": "v0.9.0-default-no-op"
+          }
+        },
+        {
+          "inventory_id": "go:github.com/klauspost/compress",
+          "inventory_version": "v1.20.4",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "github.com/klauspost/compress"
+            },
+            "version": "v1.20.4"
+          }
+        },
+        {
+          "inventory_id": "go:github.com/minio/highwayhash",
+          "inventory_version": "v1.0.4",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "github.com/minio/highwayhash"
+            },
+            "version": "v1.0.4"
+          }
+        },
+        {
+          "inventory_id": "go:github.com/nats-io/jwt/v2",
+          "inventory_version": "v2.8.3",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "github.com/nats-io/jwt/v2"
+            },
+            "version": "v2.8.3"
+          }
+        },
+        {
+          "inventory_id": "go:github.com/nats-io/nkeys",
+          "inventory_version": "v0.4.17",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "github.com/nats-io/nkeys"
+            },
+            "version": "v0.4.17"
+          }
+        },
+        {
+          "inventory_id": "go:github.com/nats-io/nuid",
+          "inventory_version": "v1.0.1",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "github.com/nats-io/nuid"
+            },
+            "version": "v1.0.1"
+          }
+        },
+        {
+          "inventory_id": "go:golang.org/x/crypto",
+          "inventory_version": "v0.59.0",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "golang.org/x/crypto"
+            },
+            "version": "v0.59.0"
+          }
+        },
+        {
+          "inventory_id": "go:golang.org/x/sys",
+          "inventory_version": "v0.50.0",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "golang.org/x/sys"
+            },
+            "version": "v0.50.0"
+          }
+        },
+        {
+          "inventory_id": "go:golang.org/x/time",
+          "inventory_version": "v0.16.0",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "golang.org/x/time"
+            },
+            "version": "v0.16.0"
+          }
+        },
+        {
+          "inventory_id": "go:stdlib",
+          "inventory_version": "1.27.5",
+          "query": {
+            "package": {
+              "ecosystem": "Go",
+              "name": "stdlib"
+            },
+            "version": "1.27.5"
+          }
+        }
+      ],
+      "excluded_records": []
+    },
+    "limits": {
+      "request_seconds": 20,
+      "all_queries_seconds": 120,
+      "response_bytes": 2000000,
+      "total_response_bytes": 8000000,
+      "pages_per_package": 4
+    },
+    "retained_response_bytes": 22,
+    "elapsed_seconds": 2.4944951250217855
+  },
+  "tests": {
+    "tests": 137,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "covered_lines": 731,
+    "num_statements": 814,
+    "percent_covered": 86.75925925925925,
+    "percent_covered_display": "87",
+    "missing_lines": 83,
+    "excluded_lines": 0,
+    "percent_statements_covered": 89.8034398034398,
+    "percent_statements_covered_display": "90",
+    "num_branches": 266,
+    "num_partial_branches": 58,
+    "covered_branches": 206,
+    "missing_branches": 60,
+    "percent_branches_covered": 77.44360902255639,
+    "percent_branches_covered_display": "77"
+  },
+  "audit": {
+    "distributions": 54,
+    "findings": 0
+  },
+  "packaging": {
+    "status": "PASS",
+    "python": "3.12.2",
+    "platform": "macOS-26.7.4-arm64-arm-64bit",
+    "checks": {
+      "runtime-install": {
+        "started": true,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "exit_code": 0,
+        "process_exited": true,
+        "observed_seconds": 5.970639458973892
+      },
+      "wheel-install": {
+        "started": true,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "exit_code": 0,
+        "process_exited": true,
+        "observed_seconds": 0.5126612919848412
+      },
+      "dependency-consistency": {
+        "started": true,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "exit_code": 0,
+        "process_exited": true,
+        "observed_seconds": 0.4043318750336766
+      },
+      "import": {
+        "started": true,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "exit_code": 0,
+        "process_exited": true,
+        "observed_seconds": 0.12964545795693994
+      },
+      "cli-help": {
+        "started": true,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "exit_code": 0,
+        "process_exited": true,
+        "observed_seconds": 0.9425736670382321
+      },
+      "demo": {
+        "started": true,
+        "timed_out": false,
+        "owned_process_group_stopped": true,
+        "exit_code": 0,
+        "process_exited": true,
+        "observed_seconds": 10.74502129200846
+      }
+    },
+    "temporary_environment_removed": true,
+    "wheel_sha256": "cb030e2b8aca731da5eff2f97a327c23366b606041c326b840b833fba20bc7cb",
+    "source_archive_sha256": "f883d0258f1ca5632d1fd933b47cfc086f086de4fea5fef41dd966c59a528099",
+    "source_archive_contents_verified": true,
+    "imported_from_installed_environment": true,
+    "demo_passed": true,
+    "runtime_receipt_matches_stdout": true,
+    "installed_runtime_sha256": "83bc038876f393847c06ec3b7d786c8080b8a38db39244ac0b0d1de25ae42d81",
+    "direct_demo_evidence_preserved": true,
+    "all_started_process_groups_stopped": true
+  },
+  "observed_seconds": 32.676140167051926,
+  "source_unchanged": true,
+  "direct_runtime_preserved": true,
+  "all_started_process_groups_stopped": true
+}
